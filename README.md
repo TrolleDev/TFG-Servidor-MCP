@@ -1,4 +1,4 @@
-# 🤖 MCP Odoo Server
+# 🤖 TFG-Servidor-MCP
 
 Servidor **MCP (Model Context Protocol)** en Python que conecta una IA (Claude, Gemini…) con **Odoo** para gestionar proyectos, tareas, CRM y contactos **en lenguaje natural**, sin tocar la interfaz.
 
