@@ -1,0 +1,44 @@
+# Laboratorio completo: Odoo + PostgreSQL + servidor MCP.
+# Uso: cp .env.example .env  (rellenar)  &&  docker compose up -d --build
+services:
+  db:
+    image: postgres:16
+    container_name: odoo_db
+    environment:
+      POSTGRES_DB: postgres
+      POSTGRES_USER: odoo
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    restart: unless-stopped
+
+  odoo:
+    image: odoo:19.0
+    container_name: odoo_app
+    depends_on: [db]
+    ports:
+      - "8069:8069"
+    environment:
+      HOST: db
+      USER: odoo
+      PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - odoo_data:/var/lib/odoo
+    restart: unless-stopped
+
+  mcp:
+    build: .
+    container_name: mcp_odoo
+    depends_on: [odoo]
+    env_file: .env
+    environment:
+      ODOO_URL: http://odoo:8069
+      MCP_TRANSPORT: sse
+      MCP_HOST: 0.0.0.0
+    ports:
+      - "127.0.0.1:8001:8001"   # solo local; para publicarlo usa un proxy inverso con HTTPS
+    restart: unless-stopped
+
+volumes:
+  db_data:
+  odoo_data:

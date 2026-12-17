@@ -1,0 +1,10 @@
+.env
+*.pem
+*.key
+__pycache__/
+*.pyc
+.venv/
+db_data/
+odoo_data/
+*.log
+.DS_Store

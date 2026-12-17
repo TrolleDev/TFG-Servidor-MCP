@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "odoo": {
+      "command": "python",
+      "args": ["C:\\ruta\\a\\mcp-odoo-server\\server.py"],
+      "env": {
+        "ODOO_URL": "http://localhost:8069",
+        "ODOO_DB": "mi_base_de_datos",
+        "ODOO_USER": "usuario@ejemplo.com",
+        "ODOO_API_KEY": "tu_clave_api",
+        "MCP_TRANSPORT": "stdio"
+      }
+    }
+  }
+}
