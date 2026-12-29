@@ -33,8 +33,8 @@ flowchart LR
 ### Opción A: local con Claude Desktop (stdio)
 
 ```bash
-git clone https://github.com/<tu-usuario>/mcp-odoo-server.git
-cd mcp-odoo-server
+git clone https://github.com/TrolleDev/TFG-Servidor-MCP.git
+cd TFG-Servidor-MCP
 python -m venv .venv && source .venv/bin/activate   # en Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 cp .env.example .env    # rellena tus datos de Odoo
@@ -73,7 +73,7 @@ Para que el MCP viva en un VPS y se acceda por URL:
 
 ## Lecciones aprendidas
 
-Problemas reales que aparecieron al pasar el servidor de local a un VPS (más detalle en [`docs/troubleshooting.md`](docs/troubleshooting.md)):
+Problemas reales que aparecieron al pasar el servidor de local a un VPS:
 
 - **stdio vs SSE**: en local Claude Desktop lanza el script por stdio; en un VPS hace falta un protocolo de red (SSE sobre HTTP).
 - **`Invalid Host header`**: FastMCP solo acepta `localhost` por defecto. En una primera versión desactivé la protección con `sed`; en esta versión lo resuelvo bien con `TransportSecuritySettings` y una lista blanca de hosts.
@@ -89,11 +89,7 @@ Problemas reales que aparecieron al pasar el servidor de local a un VPS (más de
 ├── docker-compose.yml         # Odoo + PostgreSQL + MCP
 ├── .env.example               # Plantilla de configuración
 ├── claude_desktop_config.example.json
-├── requirements.txt
-└── docs/
-    ├── arquitectura.md
-    ├── troubleshooting.md
-    └── img/                   # capturas
+└── requirements.txt
 ```
 
 ## Hoja de ruta
@@ -106,6 +102,6 @@ Problemas reales que aparecieron al pasar el servidor de local a un VPS (más de
 ## Autor
 
 **Lucas Trolle Valle** — SysAdmin · Cloud & DevOps · Ciberseguridad  
-[LinkedIn](https://www.linkedin.com/in/TU-PERFIL) · [GitHub](https://github.com/TU-USUARIO)
+[LinkedIn](https://www.linkedin.com/in/lucastrolle) · [GitHub](https://github.com/TrolleDev)
 
 Licencia [MIT](LICENSE).
